@@ -31,7 +31,7 @@ export default function LoginPage() {
     onSuccess: (data) => {
       setToken(data.token);
       router.replace("/courses");
-    }
+    },
   });
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -41,24 +41,45 @@ export default function LoginPage() {
 
   return (
     <Container
+      disableGutters
       maxWidth={false}
-      className="flex min-h-screen items-center justify-center bg-[#F8FAFC] py-4 sm:py-8"
+      className="flex min-h-[100dvh] items-center justify-center bg-[#F8FAFC] px-4 py-4 sm:px-6 sm:py-8 lg:px-8"
     >
       <Paper
         elevation={0}
-        className="w-full max-w-4xl overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_20px_60px_-26px_rgba(15,23,42,0.35)]"
+        className="w-full max-w-5xl overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_20px_60px_-26px_rgba(15,23,42,0.35)] sm:rounded-[28px]"
       >
-        <div className="grid min-h-[620px] grid-cols-1 lg:grid-cols-3">
+        <div className="grid grid-cols-1 lg:min-h-[620px] lg:grid-cols-3">
+          <div className="border-b border-slate-200 bg-[linear-gradient(135deg,#EAF1FF_0%,#F8FAFC_58%,#DDE6F3_100%)] px-5 py-6 sm:px-8 sm:py-8 lg:hidden">
+            <div className="inline-flex rounded-full border border-blue-200/80 bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-600">
+              Admin Console
+            </div>
+            <div className="mt-4 max-w-md">
+              <Typography variant="h5" fontWeight={700} className="text-slate-900">
+                Quản trị MiraiGo ở mọi kích thước màn hình
+              </Typography>
+              <Typography variant="body2" className="mt-2 text-slate-600">
+                Đăng nhập để quản lý khóa học, nội dung và người dùng mà không bị vỡ layout trên
+                mobile hoặc tablet.
+              </Typography>
+            </div>
+          </div>
+
           <Stack
             spacing={4}
             component="form"
             onSubmit={onSubmit}
-            className="w-full justify-center py-8 lg:col-span-2 lg:mx-auto lg:w-3/4"
+            className="mx-auto w-full max-w-xl justify-center px-5 py-8 sm:px-8 sm:py-10 lg:col-span-2 lg:mx-auto lg:w-3/4 lg:max-w-none lg:px-0"
           >
             <BrandLogo size="md" />
 
             <Stack spacing={1}>
-              <Typography variant="h4" fontWeight={700} className="text-slate-900">
+              <Typography
+                variant="h4"
+                fontWeight={700}
+                className="text-slate-900"
+                sx={{ fontSize: { xs: "1.9rem", sm: "2.125rem" } }}
+              >
                 Sign in
               </Typography>
               <Typography variant="body2" className="text-slate-500">
@@ -108,7 +129,7 @@ export default function LoginPage() {
                         )}
                       </IconButton>
                     </InputAdornment>
-                  )
+                  ),
                 }}
               />
             </Stack>
@@ -117,6 +138,7 @@ export default function LoginPage() {
               type="submit"
               variant="contained"
               size="large"
+              fullWidth
               disabled={
                 loginMutation.isPending || username.trim().length === 0 || password.length === 0
               }
@@ -128,7 +150,7 @@ export default function LoginPage() {
                 fontWeight: 700,
                 fontSize: "0.95rem",
                 backgroundColor: "#4F83FF",
-                "&:hover": { backgroundColor: "#3D73F3" }
+                "&:hover": { backgroundColor: "#3D73F3" },
               }}
             >
               {loginMutation.isPending ? "Signing in..." : "Sign in"}
