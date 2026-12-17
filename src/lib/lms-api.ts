@@ -1,14 +1,13 @@
 import { apiRequest } from "@/lib/api-client";
 import type {
   AdminLoginRequest,
-  AdminLoginResponse,
+  AdminProfile,
   ChapterRequest,
   Course,
   CourseChapter,
   CourseLesson,
   CourseRequest,
   CourseSection,
-  CourseSectionType,
   CreateUserRequest,
   LessonRequest,
   SectionRequest,
@@ -17,10 +16,13 @@ import type {
 } from "@/lib/types";
 
 export const loginAdmin = (payload: AdminLoginRequest) =>
-  apiRequest<AdminLoginResponse>("/api/v1/auth/authenticate", {
+  apiRequest<AdminProfile>("/api/v1/auth/authenticate", {
     method: "POST",
     body: JSON.stringify(payload)
-  }, false);
+  });
+
+export const getProfile = () => apiRequest<AdminProfile>("/api/v1/users/me");
+export const logout = () => apiRequest<void>("/api/v1/auth/logout", { method: "POST" });
 
 export const getCourses = (tree = true) =>
   apiRequest<Course[]>(`/api/v1/courses?tree=${tree}`);
@@ -42,8 +44,6 @@ export const deleteCourse = (id: number) =>
     method: "DELETE"
   });
 
-export const getChapters = () => apiRequest<CourseChapter[]>("/api/v1/chapters");
-
 export const createChapter = (courseId: number, payload: ChapterRequest) =>
   apiRequest<CourseChapter>(`/api/v1/courses/${courseId}/chapters`, {
     method: "POST",
@@ -61,9 +61,6 @@ export const deleteChapter = (id: number) =>
     method: "DELETE"
   });
 
-export const getSections = (type?: CourseSectionType) =>
-  apiRequest<CourseSection[]>(`/api/v1/sections${type ? `?type=${type}` : ""}`);
-
 export const createSection = (chapterId: number, payload: SectionRequest) =>
   apiRequest<CourseSection>(`/api/v1/chapters/${chapterId}/sections`, {
     method: "POST",
@@ -80,8 +77,6 @@ export const deleteSection = (id: number) =>
   apiRequest<void>(`/api/v1/sections/${id}`, {
     method: "DELETE"
   });
-
-export const getLessons = () => apiRequest<CourseLesson[]>("/api/v1/lessons");
 
 export const createLesson = (sectionId: number, payload: LessonRequest) =>
   apiRequest<CourseLesson>(`/api/v1/sections/${sectionId}/lessons`, {
