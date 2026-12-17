@@ -34,7 +34,8 @@ async function save(action: CourseAction, data: FormData) {
   if (action.kind !== "section" && !title) throw new Error("Vui lòng nhập tên.");
   switch (action.kind) {
     case "course": {
-      const fields = { name: title, description, thumbnailUrl: urlField(data, "thumbnailUrl") };
+      // Every course uses the shared Mount Fuji cover on web and app, so no cover image is asked for.
+      const fields = { name: title, description };
       return action.item ? lms.updateCourse(action.item.id, fields) : lms.createCourse(fields);
     }
     case "chapter": {
@@ -70,8 +71,6 @@ function Fields({ action }: { action: CourseAction }) {
     <TextField label={"Tên " + labels[action.kind]} name="title" required slotProps={{ htmlInput: { maxLength: 200 } }}
       defaultValue={action.kind === "course" ? action.item?.name : action.item?.title}
       helperText={action.kind === "course" && "Thêm N5, N4, N3, N2 hoặc N1 vào tên để web nhận diện cấp độ."}/>
-    {action.kind === "course" && <TextField label="Đường dẫn ảnh bìa" name="thumbnailUrl" slotProps={maxUrl}
-      defaultValue={action.item?.thumbnailUrl ?? ""}/>}
     {action.kind !== "lesson" && <TextField label="Mô tả" name="description" multiline minRows={3} defaultValue={action.item?.description ?? ""}/>}
     {action.kind === "chapter" && <>
       <Order value={action.item?.chapterOrder} others={action.course.chapters.map(row => row.chapterOrder)}/>
