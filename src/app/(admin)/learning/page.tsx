@@ -48,7 +48,7 @@ function Resources() {
   const [editing, edit] = useState<Resource | null | undefined>();
   const query = useQuery({ queryKey: [base, "resources", page, skill], queryFn: () => apiRequest<Resource[]>(base + "/resources?limit=50&offset=" + page * 50 + (skill === "all" ? "" : "&skill=" + skill)) });
   return <>
-    <Alert severity="info">Danh mục ngữ pháp và Hán tự hiện có trên X-P còn được đóng gói trong ứng dụng. Học liệu tạo ở đây phục vụ API mới, chưa tự thay thế nội dung đóng gói.</Alert>
+    <Alert severity="info">Danh mục ngữ pháp hiện có trên X-P còn được đóng gói trong ứng dụng. Học liệu tạo ở đây phục vụ API mới, chưa tự thay thế nội dung đóng gói.</Alert>
     <div className="flex flex-wrap gap-3">
       <Filter label="Kỹ năng" value={skill} options={{ all: "Tất cả", ...skills }} onChange={value => { setSkill(value); setPage(0); }}/>
       <button className="action" onClick={() => edit(null)}>Thêm học liệu</button>

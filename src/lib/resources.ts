@@ -13,7 +13,6 @@ type VocabPage = { content: VocabCourse[]; totalPages: number };
 type Entry = Omit<Word, "id" | "japanese"> & { id: number; term: string };
 type ImportRows = { successCount: number; totalRows: number; errors?: string[] };
 type GrammarBook = { id: number; title: string; level: string; isActive: boolean };
-type Kanji = { glyph: string; radical: string; parts: string[]; related: { glyph: string; sameRadical: boolean; sharedParts: string[] }[] };
 type Leaderboard = { weekStart: string; weekEnd: string; entries: { rank: number; username: string; xp: number }[] };
 type Summary = { tasks: { code: string; title: string; target: number; rewardXp: number }[] };
 type Exam = { id: number; code: string; title: string; level: string; totalDurationMinutes: number };
@@ -30,7 +29,6 @@ export const wordsQuery = (id: string) => resource<Word[]>("vocab/sets/" + encod
 export const vocabPage = (page: number) => resource<VocabPage>("vocab/courses?size=20&page=" + page);
 export const vocabDetail = (id: number) => resource<VocabCourse & { entries: Entry[] }>("vocab/courses/" + id);
 export const booksQuery = resource<GrammarBook[]>("grammar-books");
-export const kanjiQuery = (glyph: string) => resource<Kanji>("kanji/" + encodeURIComponent(glyph) + "/map");
 export const leaderboardQuery = resource<Leaderboard>("xp/leaderboard");
 export const tasksQuery = resource<Summary>("xp/summary");
 export const examsQuery = resource<Exam[]>("jlpt/exams");

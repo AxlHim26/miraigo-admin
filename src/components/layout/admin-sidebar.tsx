@@ -4,7 +4,6 @@ import Grid from "@mui/icons-material/GridViewRounded";
 import Courses from "@mui/icons-material/SchoolOutlined";
 import Book from "@mui/icons-material/AutoStoriesOutlined";
 import Grammar from "@mui/icons-material/EditNoteRounded";
-import Kanji from "@mui/icons-material/TranslateRounded";
 import Headphones from "@mui/icons-material/HeadphonesRounded";
 import Reading from "@mui/icons-material/ArticleOutlined";
 import Exam from "@mui/icons-material/AssignmentOutlined";
@@ -32,7 +31,6 @@ const groups = [
     { path: "/courses", label: "Khóa học", icon: Courses },
     { path: "/vocabulary", label: "Từ vựng", icon: Book },
     { path: "/grammar", label: "Ngữ pháp", icon: Grammar },
-    { path: "/kanji", label: "Hán tự", icon: Kanji },
     { path: "/reading", label: "Đọc hiểu", icon: Reading },
     { path: "/listening", label: "Nghe hiểu", icon: Headphones },
     { path: "/jlpt", label: "Đề thi JLPT", icon: Exam },

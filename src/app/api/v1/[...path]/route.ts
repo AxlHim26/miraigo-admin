@@ -9,7 +9,7 @@ const noStore = { "Cache-Control": "private, no-store" };
 
 // Keep this gateway limited to operations provided by the console.
 const routes: Record<string, RegExp> = {
-  GET: /^(admin\/learning\/(summary|resources|exams)|users\/me|admin\/users|courses|grammar-books|vocab\/(courses(\/\d+)?|sets(\/[\w-]+\/words)?)|kanji\/\p{Script=Han}\/map|jlpt\/exams(\/\d+)?|xp\/(leaderboard|summary))$/u,
+  GET: /^(admin\/learning\/(summary|resources|exams)|users\/me|admin\/users|courses|grammar-books|vocab\/(courses(\/\d+)?|sets(\/[\w-]+\/words)?)|jlpt\/exams(\/\d+)?|xp\/(leaderboard|summary))$/u,
   POST: /^(admin\/learning\/resources|vocab\/sets(\/[\w-]+\/words)?|auth\/(authenticate|logout)|admin\/(users|vocab\/import)|courses|courses\/\d+\/chapters|chapters\/\d+\/sections|sections\/\d+\/lessons|jlpt\/community-exams\/import)$/,
   PUT: /^((admin\/users|courses|chapters|sections|lessons)\/\d+|vocab\/sets\/[\w-]+(\/words\/[\w-]+)?)$/,
   DELETE: /^((admin\/users|courses|chapters|sections|lessons)\/\d+|vocab\/sets\/[\w-]+(\/words\/[\w-]+)?)$/,
