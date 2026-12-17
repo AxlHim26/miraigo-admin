@@ -76,11 +76,9 @@ export type AdminLoginRequest = {
   password: string;
 };
 
-export type AdminLoginResponse = {
-  token: string;
-};
+export type AdminProfile = Pick<UserAccount, "id" | "username" | "email" | "role">;
 
-export type UserRole = "USER" | "ADMIN";
+export type UserRole = "USER" | "LECTURER" | "ADMIN";
 
 export type UserAccount = {
   id: number;

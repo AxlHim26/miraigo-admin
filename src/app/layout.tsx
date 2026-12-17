@@ -5,12 +5,12 @@ import Providers from "@/app/providers";
 
 export const metadata: Metadata = {
   title: "MiraiGo Admin",
-  description: "MiraiGo admin console for managing courses and learning content"
+  description: "Quản lý khóa học, học liệu và tài khoản MiraiGo"
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <body>
         <Providers>{children}</Providers>
       </body>
